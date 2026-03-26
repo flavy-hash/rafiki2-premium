@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: rafiki-backend
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_HOST
+        value: snowhdxr_rafiki2_db.mysql.service.one.com
+      - key: DB_PORT
+        value: 3306
+      - key: DB_NAME
+        value: snowhdxr_rafiki2_db
+      - key: DB_USER
+        value: snowhdxr_userrafiki
+      - key: DB_PASSWORD
+        value: your_actual_password_here
+      - key: JWT_SECRET
+        value: generate_new_long_secret_key_here
+      - key: FRONTEND_URL
+        value: https://rafiki.mileletechnologies.com
