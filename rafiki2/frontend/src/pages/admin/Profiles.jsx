@@ -90,8 +90,11 @@ export default function AdminProfiles() {
                     <td className="px-4 py-3 text-sm text-gray-400">{u.location||'—'}</td>
                     <td className="px-4 py-3">
                       <select value={u.profile_status} onChange={e=>setStatus(u.id,e.target.value)}
-                        className="bg-r-dark border border-r-border text-white text-xs px-2 py-1 outline-none font-cond">
-                        {['pending','approved','rejected'].map(s=><option key={s} value={s}>{s}</option>)}
+                        className="border border-r-border text-xs px-2 py-1 outline-none font-cond"
+                        style={{ background: 'var(--deep)', color: 'var(--text)' }}>
+                        {['pending','approved','rejected'].map(s=>(
+                          <option key={s} value={s} style={{ background: 'var(--deep)', color: 'var(--text)' }}>{s}</option>
+                        ))}
                       </select>
                     </td>
                     <td className="px-4 py-3"><Badge status={u.payment_status}/></td>
